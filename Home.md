@@ -5,7 +5,8 @@ This wiki is the longer, task-based manual for My Money Went Bot. The README is 
 ## Start here
 
 - New user: [Setup for Non-Technical Users](Setup-for-Non-Technical-Users)
-- Vietnamese user: [Setup cho người không rành kỹ thuật](Setup-cho-nguoi-khong-ranh-ky-thuat)
+- Vietnamese user: [Setup cho nguoi khong ranh ky thuat](Setup-cho-nguoi-khong-ranh-ky-thuat)
+- Using Zalo instead of (or alongside) Telegram: [Zalo Setup](Zalo-Setup)
 - Deploying on Railway: [Railway Deployment](Railway-Deployment)
 - Stuck during setup: [Troubleshooting](Troubleshooting)
 - Want to understand privacy/security: [Security and Privacy](Security-and-Privacy)
@@ -14,13 +15,13 @@ This wiki is the longer, task-based manual for My Money Went Bot. The README is 
 
 ## What the bot does
 
-My Money Went Bot receives Vietnamese bank transaction notifications through SePay, writes each transaction to your own Google Sheet, and lets you categorize expenses from Telegram. Reports can be viewed by account, category, and period.
+My Money Went Bot receives Vietnamese bank transaction notifications through SePay, writes each transaction to your own Google Sheet, and lets you categorize expenses from **Telegram or Zalo** — two independent channels; set up either, or both. Reports can be viewed by account, category, and period.
 
 ## Recommended setup path
 
-For most users, use Railway:
+Telegram and Zalo are independent channels — set up whichever you use, or both. The steps below show Telegram; for Zalo see [Zalo Setup](Zalo-Setup). For most users, use Railway:
 
-1. Create a Telegram bot.
+1. Create a Telegram bot (or set up Zalo — see [Zalo Setup](Zalo-Setup)).
 2. Create a Google Sheet.
 3. Create Google service-account credentials.
 4. Deploy this repo on Railway.
@@ -33,8 +34,9 @@ Detailed guide: [Setup for Non-Technical Users](Setup-for-Non-Technical-Users)
 ## Wiki pages
 
 - [Setup for Non-Technical Users](Setup-for-Non-Technical-Users)
-- [Setup cho người không rành kỹ thuật](Setup-cho-nguoi-khong-ranh-ky-thuat)
+- [Setup cho nguoi khong ranh ky thuat](Setup-cho-nguoi-khong-ranh-ky-thuat)
 - [Railway Deployment](Railway-Deployment)
+- [Zalo Setup](Zalo-Setup)
 - [Google Sheets Setup](Google-Sheets-Setup)
 - [SePay Setup](SePay-Setup)
 - [First Transaction Test](First-Transaction-Test)
