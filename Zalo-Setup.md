@@ -6,27 +6,16 @@ Telegram and Zalo are **two independent channels**. You can run the bot on Teleg
 >
 > **Telegram-only flows (for now):** creating a brand-new category mid-categorize, and first-time account onboarding for an unmapped source. A couple of advanced paths remain Telegram-only.
 
-## Two Zalo modes
-
-| Mode | Env | What you get |
-|---|---|---|
-| **Notify-only** | `ZALO_ENABLED=true` (no `ZALO_INTERACTIVE`) | Bot *sends* notifications to Zalo. It does **not** accept commands/replies from Zalo. |
-| **Interactive** | `ZALO_ENABLED=true` + `ZALO_INTERACTIVE=true` + webhook | Full two-way: commands, category picker replies, menus. |
-
-Most people want **Interactive**.
-
 ## Environment variables
 
 | Env var | What to put there |
 |---|---|
 | `ZALO_ENABLED` | `true` to turn the Zalo channel on (default `false`). |
 | `ZALO_BOT_TOKEN` | Bot token from the [Zalo Bot Platform](https://bot.zapps.me/). |
-| `ZALO_CHAT_ID` | Your Zalo chat ID (discover it with the script below). |
-| `ZALO_INTERACTIVE` | `true` to accept incoming Zalo webhook commands. |
-| `ZALO_WEBHOOK_SECRET` | A random string; must match the `X-Bot-Api-Secret-Token` header Zalo sends. |
-| `ZALO_USER_ID` | The authorized Zalo sender id — the bot rejects everyone else. |
+| `ZALO_CHAT_ID` | Your Zalo chat ID (discover it with the script below). It is also the only sender the bot accepts — everyone else is rejected. |
+| `ZALO_SECRET_TOKEN` | A random string; must match the `X-Bot-Api-Secret-Token` header Zalo sends. |
 
-If `ZALO_INTERACTIVE=true`, the app requires `ZALO_WEBHOOK_SECRET` and `ZALO_USER_ID` at startup (fail-closed).
+Enabling the channel turns on both directions at once: there is no notify-only mode. When `ZALO_ENABLED=true` the app requires `ZALO_SECRET_TOKEN` at startup (fail-closed) and refuses any event whose secret header or sender id does not match.
 
 ## Step-by-step
 
@@ -43,7 +32,7 @@ Create a bot on the [Zalo Bot Platform](https://bot.zapps.me/) and copy its **bo
    ZALO_BOT_TOKEN=<your-token> python scripts/zalo_get_updates.py
    ```
 
-3. It verifies the token (`getMe`) and prints the chat ID of whoever messaged the bot. Use that value for both `ZALO_CHAT_ID` and `ZALO_USER_ID` (for a single-user bot they are your own id).
+3. It verifies the token (`getMe`) and prints the chat ID of whoever messaged the bot. Use that value as `ZALO_CHAT_ID`.
 
 ### 3. Set the environment variables
 
@@ -52,7 +41,7 @@ On Railway (or your `.env`), set the Zalo vars above plus the always-required on
 Generate the webhook secret with any random string, e.g.:
 
 ```bash
-openssl rand -hex 32   # use as ZALO_WEBHOOK_SECRET
+openssl rand -hex 32   # use as ZALO_SECRET_TOKEN
 ```
 
 ### 4. Register the Zalo webhook (interactive mode)
@@ -63,7 +52,7 @@ Point the Zalo Bot Platform webhook at your deployment:
 https://<your-app>.up.railway.app/zalo/webhook
 ```
 
-Configure the platform to send the secret header `X-Bot-Api-Secret-Token` equal to your `ZALO_WEBHOOK_SECRET`. The bot validates this header and the sender id (`ZALO_USER_ID`) on every event; mismatches are silently ignored.
+Configure the platform to send the secret header `X-Bot-Api-Secret-Token` equal to your `ZALO_SECRET_TOKEN`. The bot validates this header and the sender id (`ZALO_CHAT_ID`) on every event; mismatches are silently ignored.
 
 ### 5. Test
 
@@ -74,5 +63,5 @@ Configure the platform to send the secret header `X-Bot-Api-Secret-Token` equal 
 ## Notes
 
 - The Zalo Bot Platform API only supports plain text, so all interaction is numbered-text menus (no inline buttons). API docs: <https://bot.zapps.me/docs/>.
-- The bot only talks to the configured `ZALO_USER_ID` — single-user, like the Telegram `CHAT_ID` check.
+- The bot only talks to the configured `ZALO_CHAT_ID` — single-user, like the Telegram `CHAT_ID` check.
 - See [Command Reference](Command-Reference) for the full command list and [Troubleshooting](Troubleshooting) if something doesn't respond.

@@ -14,35 +14,29 @@ Railway should detect the app and deploy it using the repo configuration.
 
 ## 2. Add variables
 
-Open Railway project settings and add these variables. **Always required:** the Google Sheet, the security secrets, and **at least one chat channel (Telegram and/or Zalo)** — the app refuses to start unless one channel is fully configured.
+Open Railway project settings and add these variables. **The app refuses to start in production unless every required variable below is set** — the webhooks handle money, so an unauthenticated endpoint is treated as a configuration error rather than a default.
 
-Always required:
-
-| Variable | Notes |
-|---|---|
-| `SHEET_ID` | From the Google Sheet URL. |
-| `GOOGLE_CREDS_JSON` | Paste service-account JSON as one line (Railway). |
-| `SEPAY_SECRET` | Same value as SePay Webhook API Key. |
-| `CRON_SECRET` | Random string for `/trigger/*` endpoints. |
-
-Telegram channel (set these to use Telegram):
+Required:
 
 | Variable | Notes |
 |---|---|
 | `BOT_TOKEN` | From Telegram BotFather. |
 | `CHAT_ID` | From Telegram userinfobot. |
+| `SHEET_ID` | From the Google Sheet URL. |
+| `GOOGLE_CREDS_JSON` | Paste service-account JSON as one line (Railway). |
+| `SEPAY_SECRET` | Same value as SePay Webhook API Key. |
 | `TELEGRAM_WEBHOOK_SECRET` | Same value used in Telegram `setWebhook`. |
+| `EMAIL_SECRET` | Same value as the `SECRET` in `google_apps_script.js`. |
+| `CRON_SECRET` | Random string for `/trigger/*` endpoints. |
 
-Zalo channel (set these to use Zalo — see [Zalo Setup](Zalo-Setup)):
+Zalo channel — optional, adds a second channel (see [Zalo Setup](Zalo-Setup)):
 
 | Variable | Notes |
 |---|---|
 | `ZALO_ENABLED` | `true` to enable Zalo. |
 | `ZALO_BOT_TOKEN` | Zalo Bot Platform token. |
-| `ZALO_CHAT_ID` | Your Zalo chat id (discover with `scripts/zalo_get_updates.py`). |
-| `ZALO_INTERACTIVE` | `true` to accept Zalo commands/replies. |
-| `ZALO_WEBHOOK_SECRET` | Matches the `X-Bot-Api-Secret-Token` header Zalo sends. |
-| `ZALO_USER_ID` | Authorized Zalo sender id. |
+| `ZALO_CHAT_ID` | Your Zalo chat id (discover with `scripts/zalo_get_updates.py`); also the only accepted sender. |
+| `ZALO_SECRET_TOKEN` | Matches the `X-Bot-Api-Secret-Token` header Zalo sends. Required when `ZALO_ENABLED=true`. |
 
 ## 3. Convert Google credentials to one line
 

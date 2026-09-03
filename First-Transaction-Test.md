@@ -28,7 +28,7 @@ Expected result: the bot replies.
 
 If it does not reply, check Telegram webhook setup and `TELEGRAM_WEBHOOK_SECRET`.
 
-On **Zalo**: send `/today` to your Zalo bot instead. If it doesn't reply, check `ZALO_ENABLED` / `ZALO_INTERACTIVE`, the `/zalo/webhook` registration, and `ZALO_WEBHOOK_SECRET` — see [Zalo Setup](Zalo-Setup).
+On **Zalo**: send `/today` to your Zalo bot instead. If it doesn't reply, check `ZALO_ENABLED`, the `/zalo/webhook` registration, and `ZALO_SECRET_TOKEN` — see [Zalo Setup](Zalo-Setup).
 
 ## 3. Trigger one small transaction
 

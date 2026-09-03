@@ -51,7 +51,7 @@ There are 120 unit tests. They use an in-memory fake spreadsheet and should not 
 Production always requires `SEPAY_SECRET` and `CRON_SECRET`, plus the variables for **at least one chat channel**:
 
 - Telegram channel: `BOT_TOKEN`, `CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET`
-- Zalo channel: `ZALO_ENABLED`, `ZALO_BOT_TOKEN`, `ZALO_CHAT_ID` (+ `ZALO_WEBHOOK_SECRET`, `ZALO_USER_ID` when `ZALO_INTERACTIVE`)
+- Zalo channel: `ZALO_ENABLED`, `ZALO_BOT_TOKEN`, `ZALO_CHAT_ID`, `ZALO_SECRET_TOKEN`
 
 The app refuses to start unless at least one channel is fully configured (validation is skipped in test mode, i.e. when `BOT_TOKEN` starts with `test:`). `BOT_TOKEN`/`CHAT_ID` are optional — a Zalo-only deployment runs without them.
 

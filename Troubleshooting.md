@@ -39,7 +39,7 @@ Likely causes:
 - Wrong Railway URL was used.
 - `TELEGRAM_WEBHOOK_SECRET` in Railway does not match the `setWebhook` secret.
 - Wrong `CHAT_ID`.
-- (Zalo) `ZALO_ENABLED` / `ZALO_INTERACTIVE` not set, the `/zalo/webhook` URL not registered, or `ZALO_WEBHOOK_SECRET` / `ZALO_USER_ID` mismatch — see [Zalo Setup](Zalo-Setup).
+- (Zalo) `ZALO_ENABLED` not set, the `/zalo/webhook` URL not registered, or `ZALO_SECRET_TOKEN` / `ZALO_CHAT_ID` mismatch — see [Zalo Setup](Zalo-Setup).
 
 What to do:
 
